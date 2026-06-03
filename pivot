@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pivot — We Don't Post. We Position.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Serif+Arabic:wght@300;400;600&family=Noto+Sans+Arabic:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson: #8B1A1A;
+  --crimson-deep: #6B1212;
+  --off-white: #F5F2EE;
+  --warm-white: #FAF8F5;
+  --ink: #1A1714;
+  --ink-soft: #3D3830;
+  --ink-muted: #7A7268;
+  --gold: #C9A96E;
+  --border: rgba(26,23,20,0.1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-arabic-display: 'Noto Serif Arabic', serif;
+  --font-arabic-body: 'Noto Sans Arabic', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 180px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background: rgba(245,242,238,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+[lang="ar"] .nav-logo-text {
+  font-family: var(--font-arabic-display);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--crimson); }
+
+.lang-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.lang-toggle:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: white;
+}
+
+/* ── SECTIONS ── */
+section { position: relative; z-index: 1; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.section-label::after {
+  content:'';
+  flex:1;
+  height: 1px;
+  background: var(--crimson);
+  opacity: 0.3;
+  max-width: 60px;
+}
+
+[dir="rtl"] .section-label::after {
+  order: -1;
+}
+
+/* ── HOME ── */
+#home {
+  min-height: 100svh;
+  padding: 100px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-accent {
+  position: absolute;
+  top: -10%;
+  right: -15%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(ellipse at center, rgba(139,26,26,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+[dir="rtl"] .home-accent {
+  right: auto;
+  left: -15%;
+}
+
+.home-accent-2 {
+  position: absolute;
+  bottom: 10%;
+  left: -8%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(201,169,110,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+[dir="rtl"] .home-accent-2 {
+  left: auto;
+  right: -8%;
+}
+
+.home-inner {
+  max-width: 460px;
+}
+
+.home-tagline {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.home-headline {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 11vw, 68px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+[dir="rtl"] .home-headline {
+  font-family: var(--font-arabic-display);
+  font-size: clamp(36px, 9vw, 58px);
+}
+
+.home-headline em {
+  color: var(--crimson);
+  font-style: italic;
+}
+
+.home-description {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+  max-width: 340px;
+}
+
+[dir="rtl"] .home-description {
+  font-family: var(--font-arabic-body);
+}
+
+.home-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.home-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.home-meta-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--crimson);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.stat-item {
+  background: var(--warm-white);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .stat-label {
+  font-family: var(--font-arabic-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.home-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--crimson);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.home-cta:hover {
+  background: var(--crimson-deep);
+  transform: translateY(-1px);
+}
+
+/* ── SERVICES ── */
+#services {
+  padding: 80px 24px;
+  background: var(--ink);
+}
+
+#services .section-label {
+  color: rgba(245,242,238,0.5);
+}
+
+#services .section-label::after {
+  background: rgba(245,242,238,0.3);
+}
+
+.services-headline {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 48px);
+  font-weight: 300;
+  color: var(--off-white);
+  line-height: 1.15;
+  margin-bottom: 40px;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .services-headline {
+  font-family: var(--font-arabic-display);
+}
+
+.services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.service-item {
+  background: rgba(26,23,20,0.8);
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: background 0.2s;
+}
+
+.service-item:hover {
+  background: rgba(139,26,26,0.2);
+}
+
+.service-number {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--crimson);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.service-content {}
+
+.service-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--off-white);
+  margin-bottom: 3px;
+}
+
+[dir="rtl"] .service-name {
+  font-family: var(--font-arabic-body);
+}
+
+.service-desc {
+  font-size: 12px;
+  color: rgba(245,242,238,0.4);
+  line-height: 1.5;
+}
+
+[dir="rtl"] .service-desc {
+  font-family: var(--font-arabic-body);
+}
+
+/* ── PORTFOLIO ── */
+#portfolio {
+  padding: 80px 24px;
+}
+
+.portfolio-intro {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 48px;
+  max-width: 360px;
+}
+
+[dir="rtl"] .portfolio-intro {
+  font-family: var(--font-arabic-body);
+}
+
+.portfolio-headline {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 7vw, 44px);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .portfolio-headline {
+  font-family: var(--font-arabic-display);
+}
+
+/* Case Study Cards */
+.case-studies {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.case-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--warm-white);
+}
+
+.case-card-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.case-client {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .case-client {
+  font-family: var(--font-arabic-display);
+}
+
+.case-category {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  background: rgba(139,26,26,0.06);
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.case-stats {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.case-stat {
+  background: var(--warm-white);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.case-stat-val {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1;
+  display: block;
+}
+
+.case-stat-key {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+  margin-top: 3px;
+}
+
+[dir="rtl"] .case-stat-key {
+  font-family: var(--font-arabic-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+}
+
+.case-desc {
+  padding: 14px 20px 18px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+[dir="rtl"] .case-desc {
+  font-family: var(--font-arabic-body);
+}
+
+/* Video Reels */
+.reels-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.reel-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 9/16;
+}
+
+.reel-wrapper:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 9/16;
+  max-height: 480px;
+}
+
+.reel-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-unmute {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(26,23,20,0.7);
+  backdrop-filter: blur(8px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+[dir="rtl"] .reel-unmute {
+  right: auto;
+  left: 12px;
+}
+
+.reel-unmute:hover {
+  background: rgba(139,26,26,0.8);
+}
+
+.reel-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  background: rgba(139,26,26,0.8);
+  padding: 3px 8px;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+
+[dir="rtl"] .reel-tag {
+  left: auto;
+  right: 10px;
+  font-family: var(--font-arabic-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── CONTACT ── */
+#contact {
+  padding: 80px 24px 100px;
+  background: var(--ink);
+}
+
+#contact .section-label {
+  color: rgba(245,242,238,0.5);
+}
+
+#contact .section-label::after {
+  background: rgba(245,242,238,0.3);
+}
+
+.contact-headline {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 9vw, 52px);
+  font-weight: 300;
+  color: var(--off-white);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .contact-headline {
+  font-family: var(--font-arabic-display);
+}
+
+.contact-sub {
+  font-size: 13px;
+  color: rgba(245,242,238,0.45);
+  margin-bottom: 40px;
+  line-height: 1.65;
+}
+
+[dir="rtl"] .contact-sub {
+  font-family: var(--font-arabic-body);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: rgba(245,242,238,0.04);
+  border: 1px solid rgba(245,242,238,0.08);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.contact-link:hover {
+  background: rgba(139,26,26,0.2);
+  border-color: rgba(139,26,26,0.4);
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .contact-link:hover {
+  transform: translateX(-4px);
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(139,26,26,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.contact-link:hover .contact-icon {
+  background: var(--crimson);
+}
+
+.contact-info {}
+
+.contact-platform {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,242,238,0.4);
+  margin-bottom: 2px;
+}
+
+[dir="rtl"] .contact-platform {
+  font-family: var(--font-arabic-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.contact-value {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--off-white);
+}
+
+.footer-line {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(245,242,238,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(245,242,238,0.4);
+  letter-spacing: 0.02em;
+}
+
+.footer-tagline {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,242,238,0.2);
+  text-align: right;
+}
+
+[dir="rtl"] .footer-tagline {
+  text-align: left;
+  font-family: var(--font-arabic-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── ARABIC OVERRIDES ── */
+[dir="rtl"] {
+  font-family: var(--font-arabic-body);
+}
+
+[dir="rtl"] nav {
+  font-family: var(--font-arabic-body);
+}
+
+[dir="rtl"] .nav-links a {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic-body);
+  font-size: 13px;
+}
+
+[dir="rtl"] .section-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic-body);
+  font-size: 11px;
+}
+
+[dir="rtl"] .home-tagline {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic-body);
+}
+
+[dir="rtl"] .reels-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic-body);
+}
+
+[dir="rtl"] .lang-toggle {
+  font-family: var(--font-arabic-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="42" y="20" width="36" height="38" rx="4" fill="none" stroke="#8B1A1A" stroke-width="13"/>
+      <rect x="53" y="58" width="13" height="28" fill="#8B1A1A"/>
+      <polygon points="42,48 14,48 28,35 28,61" fill="#8B1A1A"/>
+    </svg>
+    <span class="nav-logo-text">Pivot</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+    <li><a href="#portfolio" data-en="Work" data-ar="أعمالنا">Work</a></li>
+    <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+  </ul>
+  <button class="lang-toggle" id="langToggle" onclick="toggleLang()">عربي</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-accent"></div>
+  <div class="home-accent-2"></div>
+  <div class="home-inner">
+    <p class="home-tagline reveal" data-en="Marketing Agency — Ramallah, Palestine" data-ar="وكالة تسويق — رام الله، فلسطين">Marketing Agency — Ramallah, Palestine</p>
+    <h1 class="home-headline reveal reveal-delay-1">
+      <span data-en="We Don't Post. <em>We Position.</em>" data-ar="لا نُنشر. <em>نُضع.</em>">We Don't Post. <em>We Position.</em></span>
+    </h1>
+    <p class="home-description reveal reveal-delay-2"
+      data-en="Pivot is a strategic marketing agency that builds brands through bold content, precision campaigns, and visual identities that convert."
+      data-ar="Pivot وكالة تسويق استراتيجية تبني الماركات من خلال محتوى جريء، حملات دقيقة، وهويات بصرية تُحوّل.">
+      Pivot is a strategic marketing agency that builds brands through bold content, precision campaigns, and visual identities that convert.
+    </p>
+
+    <div class="home-stats reveal reveal-delay-3">
+      <div class="stat-item">
+        <span class="stat-number">3.6M</span>
+        <span class="stat-label" data-en="TikTok Views" data-ar="مشاهدات تيك توك">TikTok Views</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">+707%</span>
+        <span class="stat-label" data-en="IG Reach Growth" data-ar="نمو إنستغرام">IG Reach Growth</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">99.3%</span>
+        <span class="stat-label" data-en="Explorer Rate" data-ar="ظهور على اكسبلور">Explorer Rate</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">+238%</span>
+        <span class="stat-label" data-en="Accounts Reached" data-ar="حسابات وصلناها">Accounts Reached</span>
+      </div>
+    </div>
+
+    <div class="home-meta reveal reveal-delay-3">
+      <div class="home-meta-item">
+        <span class="home-meta-dot"></span>
+        <span data-en="Video Production &amp; Photography" data-ar="إنتاج الفيديو والتصوير">Video Production &amp; Photography</span>
+      </div>
+      <div class="home-meta-item">
+        <span class="home-meta-dot"></span>
+        <span data-en="Content Creation &amp; Strategy" data-ar="إنشاء المحتوى والاستراتيجية">Content Creation &amp; Strategy</span>
+      </div>
+      <div class="home-meta-item">
+        <span class="home-meta-dot"></span>
+        <span data-en="Brand Identity &amp; Visual Direction" data-ar="الهوية البصرية والتوجيه المرئي">Brand Identity &amp; Visual Direction</span>
+      </div>
+    </div>
+
+    <a href="#contact" class="home-cta reveal reveal-delay-4">
+      <span data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">
+    <span>02</span>
+    <span data-en="What We Do" data-ar="ماذا نقدم">What We Do</span>
+  </div>
+  <h2 class="services-headline reveal reveal-delay-1">
+    <span data-en="Full-stack<br>marketing<br><em style='color:var(--crimson);font-style:italic'>execution.</em>" data-ar="تسويق<br>متكامل<br><em style='color:var(--crimson);font-style:italic'>من الفكرة للتنفيذ.</em>">Full-stack<br>marketing<br><em style="color:var(--crimson);font-style:italic">execution.</em></span>
+  </h2>
+  <div class="services-grid reveal reveal-delay-2">
+    <div class="service-item">
+      <span class="service-number">01</span>
+      <div class="service-content">
+        <div class="service-name" data-en="Video Production &amp; Photography" data-ar="إنتاج الفيديو والتصوير">Video Production &amp; Photography</div>
+        <div class="service-desc" data-en="Cinematic reels, brand films, social-first content" data-ar="ريلز سينمائية، أفلام للماركة، محتوى للسوشيال">Cinematic reels, brand films, social-first content</div>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-number">02</span>
+      <div class="service-content">
+        <div class="service-name" data-en="Content Creation" data-ar="إنشاء المحتوى">Content Creation</div>
+        <div class="service-desc" data-en="Scripts, hooks, captions — content built to convert" data-ar="سكريبتات، هوكس، كابشنات — محتوى يحوّل">Scripts, hooks, captions — content built to convert</div>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-number">03</span>
+      <div class="service-content">
+        <div class="service-name" data-en="Marketing Campaigns" data-ar="الحملات التسويقية">Marketing Campaigns</div>
+        <div class="service-desc" data-en="Strategy, execution, and full-funnel management" data-ar="استراتيجية، تنفيذ، وإدارة كامل الفانل">Strategy, execution, and full-funnel management</div>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-number">04</span>
+      <div class="service-content">
+        <div class="service-name" data-en="Marketing Strategy" data-ar="الاستراتيجيات التسويقية">Marketing Strategy</div>
+        <div class="service-desc" data-en="Positioning, audience targeting, sales funnels" data-ar="تموضع، استهداف الجمهور، فانلات مبيعات">Positioning, audience targeting, sales funnels</div>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-number">05</span>
+      <div class="service-content">
+        <div class="service-name" data-en="Brand Identity" data-ar="بناء الهوية البصرية">Brand Identity</div>
+        <div class="service-desc" data-en="Visual systems, guidelines, and creative direction" data-ar="أنظمة بصرية، دلائل هوية، وتوجيه إبداعي">Visual systems, guidelines, and creative direction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label reveal">
+    <span>03</span>
+    <span data-en="Selected Work" data-ar="أبرز أعمالنا">Selected Work</span>
+  </div>
+  <h2 class="portfolio-headline reveal reveal-delay-1">
+    <span data-en="Results that<br><em style='color:var(--crimson);font-style:italic'>speak.</em>" data-ar="نتائج<br><em style='color:var(--crimson);font-style:italic'>تتحدث بنفسها.</em>">Results that<br><em style="color:var(--crimson);font-style:italic">speak.</em></span>
+  </h2>
+  <p class="portfolio-intro reveal reveal-delay-2"
+    data-en="From academies to retail brands — we build content systems that attract, engage, and convert."
+    data-ar="من الأكاديميات إلى الماركات التجارية — نبني أنظمة محتوى تجذب وتُشغّل وتحوّل.">
+    From academies to retail brands — we build content systems that attract, engage, and convert.
+  </p>
+
+  <!-- Case Studies -->
+  <div class="case-studies">
+
+    <!-- Mentors Academy -->
+    <div class="case-card reveal">
+      <div class="case-card-header">
+        <span class="case-client">Mentors Academy</span>
+        <span class="case-category" data-en="Social Media" data-ar="سوشيال ميديا">Social Media</span>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <span class="case-stat-val">3.6M</span>
+          <span class="case-stat-key" data-en="TikTok Views" data-ar="مشاهدات تيك توك">TikTok Views</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">+707%</span>
+          <span class="case-stat-key" data-en="IG Impressions" data-ar="إنستغرام">IG Impressions</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">99.3%</span>
+          <span class="case-stat-key" data-en="Explorer Rate" data-ar="اكسبلور">Explorer Rate</span>
+        </div>
+      </div>
+      <div class="case-stats" style="border-top:1px solid var(--border)">
+        <div class="case-stat">
+          <span class="case-stat-val">15.3K</span>
+          <span class="case-stat-key" data-en="Reach" data-ar="وصول">Reach</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">+231%</span>
+          <span class="case-stat-key" data-en="Profile Activity" data-ar="نشاط البروفايل">Profile Activity</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">4,902</span>
+          <span class="case-stat-key" data-en="Interactions" data-ar="تفاعلات">Interactions</span>
+        </div>
+      </div>
+      <p class="case-desc"
+        data-en="Full social media management — content strategy, scripting, video production, and distribution across TikTok and Instagram. Built complete sales funnels and brand identity system."
+        data-ar="إدارة كاملة للسوشيال ميديا — استراتيجية محتوى، سكريبتينج، إنتاج فيديو، وتوزيع على تيك توك وإنستغرام. بناء فانلات مبيعات كاملة ونظام هوية بصرية.">
+        Full social media management — content strategy, scripting, video production, and distribution across TikTok and Instagram. Built complete sales funnels and brand identity system.
+      </p>
+    </div>
+
+    <!-- Leen Lady / Leen Cosmetics -->
+    <div class="case-card reveal reveal-delay-1">
+      <div class="case-card-header">
+        <span class="case-client">Leen Lady</span>
+        <span class="case-category" data-en="Brand Identity" data-ar="هوية بصرية">Brand Identity</span>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <span class="case-stat-val">Full</span>
+          <span class="case-stat-key" data-en="Brand Build" data-ar="بناء ماركة">Brand Build</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">Social</span>
+          <span class="case-stat-key" data-en="Launch Strategy" data-ar="استراتيجية إطلاق">Launch Strategy</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">Visual</span>
+          <span class="case-stat-key" data-en="Identity System" data-ar="نظام بصري">Identity System</span>
+        </div>
+      </div>
+      <p class="case-desc"
+        data-en="Complete brand identity for Leen Lady cosmetics — logo, color system, visual language, and social media launch strategy. Makeup cosmetics brand positioned for the Palestinian market."
+        data-ar="هوية بصرية كاملة لـ Leen Lady للمستحضرات التجميلية — لوجو، نظام ألوان، لغة بصرية، واستراتيجية إطلاق على السوشيال. ماركة مستحضرات تجميل للسوق الفلسطيني.">
+        Complete brand identity for Leen Lady cosmetics — logo, color system, visual language, and social media launch strategy. Makeup cosmetics brand positioned for the Palestinian market.
+      </p>
+    </div>
+
+    <!-- Dhamra Furniture -->
+    <div class="case-card reveal reveal-delay-2">
+      <div class="case-card-header">
+        <span class="case-client">ضمره للمفروشات</span>
+        <span class="case-category" data-en="Campaign" data-ar="حملة تسويقية">Campaign</span>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat">
+          <span class="case-stat-val">30</span>
+          <span class="case-stat-key" data-en="Day Campaign" data-ar="يوم حملة">Day Campaign</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">5</span>
+          <span class="case-stat-key" data-en="Content Types" data-ar="أنواع محتوى">Content Types</span>
+        </div>
+        <div class="case-stat">
+          <span class="case-stat-val">Full</span>
+          <span class="case-stat-key" data-en="Brand Positioning" data-ar="تموضع ماركة">Brand Positioning</span>
+        </div>
+      </div>
+      <p class="case-desc"
+        data-en="30-day marketing campaign — 'Experience That Resembles You'. Multi-format video strategy to build emotional brand connection and increase in-store visits. Reels, stories, and short in-store videos."
+        data-ar="حملة تسويقية 30 يوم — 'تجربة بتشبهك'. استراتيجية فيديو متعدد الأشكال لبناء ارتباط عاطفي بالماركة وزيادة الزيارات للمحل. ريلز، ستوريز، وفيديوهات قصيرة داخل المحل.">
+        30-day marketing campaign — "Experience That Resembles You". Multi-format video strategy to build emotional brand connection and increase in-store visits. Reels, stories, and short in-store videos.
+      </p>
+    </div>
+  </div>
+
+  <!-- Video Reels -->
+  <p class="reels-label reveal" data-en="Content Samples" data-ar="عينات من المحتوى">Content Samples</p>
+  <div class="reels-grid reveal reveal-delay-1">
+
+    <div class="reel-wrapper">
+      <video id="v1" autoplay muted loop playsinline>
+        <source src="MENTORS_1_EDIT.mp4" type="video/mp4">
+        <source src="MENTORS_3.mp4" type="video/mp4">
+      </video>
+      <span class="reel-tag" data-en="Mentors Academy" data-ar="منتورز أكاديمي">Mentors Academy</span>
+      <button class="reel-unmute" onclick="toggleMute('v1',this)" title="Toggle sound">
+        <svg id="v1-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="reel-wrapper">
+      <video id="v2" autoplay muted loop playsinline>
+        <source src="ACADEMY_PART_1.mp4" type="video/mp4">
+      </video>
+      <span class="reel-tag" data-en="Academy" data-ar="أكاديمي">Academy</span>
+      <button class="reel-unmute" onclick="toggleMute('v2',this)" title="Toggle sound">
+        <svg id="v2-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="reel-wrapper">
+      <video id="v3" autoplay muted loop playsinline>
+        <source src="FINAL_PART_2.mp4" type="video/mp4">
+        <source src="MENTORS_3.mp4" type="video/mp4">
+      </video>
+      <span class="reel-tag" data-en="Campaign" data-ar="حملة">Campaign</span>
+      <button class="reel-unmute" onclick="toggleMute('v3',this)" title="Toggle sound">
+        <svg id="v3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">
+    <span>04</span>
+    <span data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</span>
+  </div>
+  <h2 class="contact-headline reveal reveal-delay-1">
+    <span data-en="Ready to<br><em style='color:var(--crimson);font-style:italic'>position</em><br>your brand?" data-ar="جاهز<br><em style='color:var(--crimson);font-style:italic'>تتمركز</em><br>في السوق؟">Ready to<br><em style="color:var(--crimson);font-style:italic">position</em><br>your brand?</span>
+  </h2>
+  <p class="contact-sub reveal reveal-delay-2"
+    data-en="Drop us a message and let's start building something worth remembering."
+    data-ar="ابعثلنا رسالة ونبدأ نبني شي يستاهل يُتذكر.">
+    Drop us a message and let's start building something worth remembering.
+  </p>
+  <div class="contact-links reveal reveal-delay-3">
+    <a href="https://wa.me/970569112984" class="contact-link" target="_blank" rel="noopener">
+      <div class="contact-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-platform" data-en="WhatsApp" data-ar="واتساب">WhatsApp</div>
+        <div class="contact-value">+970 569 112 984</div>
+      </div>
+    </a>
+    <a href="https://instagram.com/pivot.ps" class="contact-link" target="_blank" rel="noopener">
+      <div class="contact-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-platform" data-en="Instagram" data-ar="إنستغرام">Instagram</div>
+        <div class="contact-value">@pivot.ps</div>
+      </div>
+    </a>
+    <a href="tel:+970569112984" class="contact-link">
+      <div class="contact-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.2 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="contact-info">
+        <div class="contact-platform" data-en="Phone" data-ar="هاتف">Phone</div>
+        <div class="contact-value">+970 569 112 984</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer-line">
+    <span class="footer-brand">Pivot</span>
+    <span class="footer-tagline" data-en="We Don't Post. We Position." data-ar="لا نُنشر. نُضع.">We Don't Post. We Position.</span>
+  </div>
+</section>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+const translations = {
+  en: { toggle: 'عربي', dir: 'ltr', lang: 'en' },
+  ar: { toggle: 'English', dir: 'rtl', lang: 'ar' }
+};
+
+let currentLang = localStorage.getItem('pivot-lang') || 'en';
+
+function applyLang(lang) {
+  const html = document.documentElement;
+  const t = translations[lang];
+  html.setAttribute('dir', t.dir);
+  html.setAttribute('lang', t.lang);
+  document.getElementById('langToggle').textContent = t.toggle;
+
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const content = el.getAttribute('data-' + lang);
+    if (el.tagName === 'SPAN' || el.tagName === 'P' || el.tagName === 'H1' || el.tagName === 'H2') {
+      el.innerHTML = content;
+    } else {
+      el.textContent = content;
+    }
+  });
+
+  currentLang = lang;
+  localStorage.setItem('pivot-lang', lang);
+}
+
+function toggleLang() {
+  applyLang(currentLang === 'en' ? 'ar' : 'en');
+}
+
+// Init on load
+applyLang(currentLang);
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// ── VIDEO MUTE TOGGLE ──
+const muteIcon = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+const unmuteIcon = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>`;
+
+function toggleMute(videoId, btn) {
+  const video = document.getElementById(videoId);
+  const icon = document.getElementById(videoId + '-icon');
+  video.muted = !video.muted;
+  icon.innerHTML = video.muted ? muteIcon : unmuteIcon;
+}
+
+// Home reveal on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('#home .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 120);
+  });
+});
+</script>
+</body>
+</html>
